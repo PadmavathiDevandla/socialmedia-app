@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Log In — Social</title>
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <div class="auth-page">
@@ -29,7 +29,7 @@
       </form>
 
       <div class="switch-link">
-        Don't have an account? <a href="/register.html">Sign up</a>
+        Don't have an account? <a href="register.html">Sign up</a>
       </div>
     </div>
   </div>
@@ -46,7 +46,7 @@
       submitBtn.textContent = 'Logging in...';
 
       try {
-        const res = await fetch('/api/auth/login', {
+        const res = await fetch('api/auth/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -61,7 +61,7 @@
           alertBox.className = 'alert error';
         } else {
           localStorage.setItem('user', JSON.stringify(data));
-          window.location.href = '/feed.html';
+          window.location.href = 'feed.html';
         }
       } catch (err) {
         alertBox.textContent = 'Network error. Please try again.';
