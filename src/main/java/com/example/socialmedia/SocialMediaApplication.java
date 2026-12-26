@@ -7,6 +7,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.builder.SpringApplicationBuilder;
+import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.http.ResponseEntity;
@@ -23,7 +25,14 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 @SpringBootApplication
-public class SocialMediaApplication {
+public class SocialMediaApplication extends SpringBootServletInitializer {
+
+    // Required for external Tomcat deployment.
+    @Override
+    protected SpringApplicationBuilder configure(SpringApplicationBuilder application) {
+        return application.sources(SocialMediaApplication.class);
+    }
+
     public static void main(String[] args) {
         SpringApplication.run(SocialMediaApplication.class, args);
     }
