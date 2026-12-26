@@ -1,1 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feed — Social</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">Social</div>
+    <div class="user-info">
+      <div class="avatar" id="avatar">?</div>
+      <span id="userName">Guest</span>
+      <button class="logout-btn" id="logoutBtn">Log out</button>
+    </div>
+  </header>
 
+  <main class="feed-container">
+    <section class="composer">
+      <textarea id="postContent" placeholder="What's on your mind?"></textarea>
+      <div class="composer-actions">
+        <button class="btn" id="postBtn">Share</button>
+      </div>
+    </section>
+
+    <div id="postsContainer">
+      <div class="spinner">Loading posts...</div>
+    </div>
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
