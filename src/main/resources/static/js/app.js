@@ -1,7 +1,7 @@
 (function () {
   const user = JSON.parse(localStorage.getItem('user') || 'null');
   if (!user) {
-    window.location.href = '/login.html';
+    window.location.href = 'login.html';
     return;
   }
 
@@ -12,7 +12,7 @@
 
   document.getElementById('logoutBtn').addEventListener('click', () => {
     localStorage.removeItem('user');
-    window.location.href = '/login.html';
+    window.location.href = 'login.html';
   });
 
   // Helpers
@@ -52,7 +52,7 @@
 
   async function loadPosts() {
     try {
-      const res = await fetch('/api/posts');
+      const res = await fetch('api/posts');
       const posts = await res.json();
 
       if (!posts.length) {
@@ -79,7 +79,7 @@
     postBtn.textContent = 'Sharing...';
 
     try {
-      const res = await fetch('/api/posts', {
+      const res = await fetch('api/posts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ userId: user.id, content })
